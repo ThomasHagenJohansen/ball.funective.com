@@ -10,6 +10,7 @@
   main { max-width: 26rem; padding: 2rem; }
   h1 { font-size: 3rem; margin: 0 0 .5rem; letter-spacing: .1em; color: #ffd650; }
   p { color: #beb4d7; }
+  a { color: #ffd650; font-weight: bold; font-size: 1.3rem; }
 </style>
 </head>
 <body>
@@ -17,11 +18,20 @@
   <h1>BALL</h1>
   <p id="friend">Draw the line, catch the balls, beat your friends' times.</p>
   <p><strong>Coming soon</strong> to the App Store and Google Play.</p>
+  <p id="open" hidden><a id="openLink" href="#">Open in BALL</a></p>
 </main>
 <script>
-  // A friend's link (/?f=CODE) opened in a browser: the app is not installed.
-  if (new URLSearchParams(location.search).get("f"))
+  // A friend's link (/?f=CODE): where it did not open the app by itself (a
+  // development build has no Universal Link), it is passed on to the app's
+  // own scheme. Without the app nothing happens, and the page stays.
+  const code = new URLSearchParams(location.search).get("f");
+  if (code && /^[A-HJ-NP-Z2-9]{4}$/i.test(code)) {
+    const app = "ballgame://?f=" + code.toUpperCase();
     document.getElementById("friend").textContent = "A friend wants to compare times with you in BALL.";
+    document.getElementById("openLink").href = app;
+    document.getElementById("open").hidden = false;
+    location.href = app;
+  }
 </script>
 </body>
 </html>
