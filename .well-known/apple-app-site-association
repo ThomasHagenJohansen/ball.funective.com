@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["JY77UWNX42.dk.thj.ball"],
+        "components": [
+          {
+            "/": "/",
+            "?": { "f": "*" },
+            "comment": "A player's code (/?f=CODE, the QR on the friends screen): opened in the app, both are friends"
+          }
+        ]
+      }
+    ]
+  }
+}

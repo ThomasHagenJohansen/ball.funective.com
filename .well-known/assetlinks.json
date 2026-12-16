@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dk.thj.ball",
+      "sha256_cert_fingerprints": [
+        "2E:86:1A:3B:FF:AE:88:9D:61:5D:82:A3:17:F5:43:7D:08:1A:20:9F:CF:FF:C0:0B:F5:7E:03:0E:91:FF:86:B7"
+      ]
+    }
+  }
+]

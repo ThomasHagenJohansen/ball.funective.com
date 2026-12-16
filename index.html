@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BALL: Draw the Line</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: #0e0b1a; color: #f2eefa; font: 18px/1.5 system-ui, sans-serif; text-align: center; }
+  main { max-width: 26rem; padding: 2rem; }
+  h1 { font-size: 3rem; margin: 0 0 .5rem; letter-spacing: .1em; color: #ffd650; }
+  p { color: #beb4d7; }
+</style>
+</head>
+<body>
+<main>
+  <h1>BALL</h1>
+  <p id="friend">Draw the line, catch the balls, beat your friends' times.</p>
+  <p><strong>Coming soon</strong> to the App Store and Google Play.</p>
+</main>
+<script>
+  // A friend's link (/?f=CODE) opened in a browser: the app is not installed.
+  if (new URLSearchParams(location.search).get("f"))
+    document.getElementById("friend").textContent = "A friend wants to compare times with you in BALL.";
+</script>
+</body>
+</html>
